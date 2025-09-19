@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roue des Compétences Entrepreneuriales - PGP971</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0055A4;
+            --secondary-color: #0098DB;
+            --accent-color: #FF671F;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --background-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--background-gradient);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        
+        header {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+        
+        .header-title {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header-title h1 {
+            color: white;
+            margin: 0;
+            font-size: 24px;
+        }
+        
+        .header-title span {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 30px;
+        }
+        
+        @media (min-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        h1, h2, h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .intro {
+            margin-bottom: 20px;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            margin: 10px 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .question {
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: 600;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .option {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .option:hover {
+            border-color: var(--primary-color);
+            background-color: #eaf2f8;
+        }
+        
+        .selected {
+            border-color: var(--primary-color);
+            background-color: #eaf2f8;
+        }
+        
+        .option-indicator {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .selected .option-indicator {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .progress-container {
+            margin: 30px 0;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 5px;
+            transition: width 0.3s;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+        }
+        
+        .results {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .skill-item {
+            margin: 15px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .skill-name {
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .skill-score {
+            font-size: 20px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .skill-progress {
+            flex-grow: 1;
+            margin: 0 20px;
+        }
+        
+        .recommendations {
+            margin-top: 30px;
+        }
+        
+        .recommendation {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .guide-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .guide-step {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .guide-step:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">PGP971</div>
+                <div class="header-title">
+                    <h1>Roue des Compétences Entrepreneuriales</h1>
+                    <span>Évaluez votre potentiel entrepreneurial</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="section full-width">
+                <h2>Guide d'hébergement de votre application</h2>
+                <p>Voici comment héberger votre application Roue des Compétences Entrepreneuriales en suivant ces étapes simples :</p>
+                
+                <div class="guide-container">
+                    <div class="guide-step">
+                        <h3>Étape 1: Créer un compte GitHub</h3>
+                        <p>Rendez-vous sur <a href="https://github.com/" target="_blank">github.com</a> et créez un compte gratuit si vous n'en avez pas encore.</p>
+                    </div>
+                    
+                    <div class="guide-step">
+                        <h3>Étape 2: Créer un nouveau dépôt</h3>
+                        <p>Après vous être connecté, cliquez sur le bouton "+" en haut à droite et sélectionnez "New repository". Donnez-lui un nom comme "roue-competences".</p>
+                    </div>
+                    
+                    <div class="guide-step">
+                        <h3>Étape 3: Téléverser vos fichiers</h3>
+                        <p>Dans votre nouveau dépôt, cliquez sur "Add file" → "Upload files". Faites glisser votre fichier HTML et votre logo, puis cliquez sur "Commit changes".</p>
+                    </div>
+                    
+                    <div class="guide-step">
+                        <h3>Étape 4: Activer GitHub Pages</h3>
+                        <p>Allez dans les paramètres de votre dépôt (Settings), faites défiler jusqu'à la section "Pages". Sous "Source", sélectionnez "main" et "/ (root)", puis cliquez sur "Save".</p>
+                    </div>
+                    
+                    <div class="guide-step">
+                        <h3>Étape 5: Accéder à votre site</h3>
+                        <p>Votre site sera disponible à l'adresse : <code>https://votrenomutilisateur.github.io/roue-competences/</code> (remplacez par votre nom d'utilisateur GitHub).</p>
+                    </div>
+                </div>
+                
+                <h3>Code de l'application à copier-coller :</h3>
+                <p>Copiez le code ci-dessous dans un fichier nommé <strong>index.html</strong> et téléversez-le sur GitHub :</p>
+                
+                <textarea style="width: 100%; height: 200px; padding: 10px; font-family: monospace; border-radius: 5px;">
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roue des Compétences Entrepreneuriales - PGP971</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Votre CSS ici */
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">PGP971</div>
+                <div class="header-title">
+                    <h1>Roue des Compétences Entrepreneuriales</h1>
+                    <span>Évaluez votre potentiel entrepreneurial</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <!-- Contenu de votre application -->
+            <div class="section">
+                <h2>Bienvenue</h2>
+                <p>Cette application vous permet d'évaluer vos compétences entrepreneuriales.</p>
+                <button class="btn" id="start-btn">Commencer l'évaluation</button>
+            </div>
+            
+            <div class="section">
+                <h2>Votre profil</h2>
+                <p>Connectez-vous pour sauvegarder vos résultats.</p>
+                <button class="btn btn-outline">Se connecter</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 PGP971 - Tous droits réservés</p>
+        </footer>
+    </div>
+
+    <script>
+        // Votre JavaScript ici
+    </script>
+</body>
+</html>
+                </textarea>
+                
+                <p style="margin-top: 20px;"><strong>Note :</strong> Pour personnaliser avec votre logo, remplacez la div avec la classe "logo" par une balise img pointant vers votre fichier logo.</p>
+                
+                <div class="navigation">
+                    <button class="btn" onclick="window.print()"><i class="fas fa-print"></i> Imprimer ce guide</button>
+                    <button class="btn btn-secondary" onclick="location.reload()"><i class="fas fa-download"></i> Télécharger le code complet</button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 PGP971 - Tous droits réservés</p>
+            <p>Réseau pour les entrepreneurs de Guadeloupe</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simulation de téléchargement du code
+        document.querySelector('.btn-secondary').addEventListener('click', function() {
+            const codeContent = `<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roue des Compétences Entrepreneuriales - PGP971</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0055A4;
+            --secondary-color: #0098DB;
+            --accent-color: #FF671F;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --background-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--background-gradient);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        
+        header {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+        
+        .header-title {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header-title h1 {
+            color: white;
+            margin: 0;
+            font-size: 24px;
+        }
+        
+        .header-title span {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 30px;
+        }
+        
+        @media (min-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        h1, h2, h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .intro {
+            margin-bottom: 20px;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            margin: 10px 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">PGP971</div>
+                <div class="header-title">
+                    <h1>Roue des Compétences Entrepreneuriales</h1>
+                    <span>Évaluez votre potentiel entrepreneurial</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="section">
+                <h2>Bienvenue</h2>
+                <p>Cette application vous permet d'évaluer vos compétences entrepreneuriales à travers différents axes :</p>
+                <ul>
+                    <li>Persévérance et détermination</li>
+                    <li>Leadership et intelligence relationnelle</li>
+                    <li>Créativité et innovation</li>
+                    <li>Gestion du risque</li>
+                </ul>
+                <button class="btn" id="start-btn"><i class="fas fa-play"></i> Commencer l'évaluation</button>
+            </div>
+            
+            <div class="section">
+                <h2>Votre profil</h2>
+                <p>Connectez-vous pour sauvegarder vos résultats et suivre votre évolution.</p>
+                <button class="btn btn-outline"><i class="fas fa-user"></i> Se connecter</button>
+                
+                <div style="margin-top: 20px;">
+                    <h3>Comment ça marche ?</h3>
+                    <p>Notre questionnaire évalue 8 compétences clés réparties en 4 domaines principaux. À la fin du test, vous obtiendrez une roue des compétences visuelle et des recommandations personnalisées.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 PGP971 - Tous droits réservés</p>
+            <p>Réseau pour les entrepreneurs de Guadeloupe</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('start-btn').addEventListener('click', function() {
+            alert("Fonctionnalité à implémenter : Redirection vers le questionnaire");
+            // Ici vous redirigerez vers la page du questionnaire
+        });
+    </script>
+</body>
+</html>`;
+            
+            const blob = new Blob([codeContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'roue-competences-pgp971.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+    </script>
+</body>
+</html>
